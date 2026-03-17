@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sahil Kumar — Game Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#04080f;
+  --surface:#080e18;
+  --card:#0b1220;
+  --card2:#0e1628;
+  --border:#162030;
+  --border2:#1d2e42;
+  --cyan:#00d4ff;
+  --cyan2:#00a8cc;
+  --green:#39ff8a;
+  --orange:#ff8c42;
+  --red:#ff4d6d;
+  --purple:#9d6eff;
+  --text:#b8cce0;
+  --text2:#7a99b8;
+  --head:#e8f4ff;
+  --glow-c:0 0 24px rgba(0,212,255,0.3);
+  --glow-g:0 0 24px rgba(57,255,138,0.2);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  font-size:14px;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:0.6;
+}
+
+/* ── GRID ── */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:56px 28px 100px}
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
+header{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border2);
+  padding:48px 52px;
+  margin-bottom:40px;
+  clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px));
+  overflow:hidden;
+}
+
+header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(0,212,255,0.06),transparent);
+  pointer-events:none;
+}
+
+.header-bar{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent 0%,var(--cyan) 30%,var(--green) 70%,transparent 100%);
+  animation:barPulse 4s ease-in-out infinite;
+}
+@keyframes barPulse{0%,100%{opacity:0.5}50%{opacity:1}}
+
+.corner-mark{
+  position:absolute;top:0;right:0;width:36px;height:36px;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  clip-path:polygon(100% 0,100% 100%,0 0);
+  opacity:0.8;
+}
+
+.header-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px}
+
+.name-col h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(32px,5vw,52px);
+  font-weight:900;
+  color:var(--head);
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  line-height:1.05;
+}
+
+.name-col h1 em{font-style:normal;color:var(--cyan);text-shadow:var(--glow-c)}
+
+.role-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+.pill{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:500;
+  letter-spacing:0.18em;text-transform:uppercase;
+  padding:5px 14px;border:1px solid;
+}
+.pill-c{color:var(--cyan);border-color:var(--cyan);background:rgba(0,212,255,0.06);box-shadow:var(--glow-c)}
+.pill-g{color:var(--green);border-color:var(--green);background:rgba(57,255,138,0.06);box-shadow:var(--glow-g)}
+.pill-o{color:var(--orange);border-color:var(--orange);background:rgba(255,140,66,0.06)}
+
+.contact-col{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;color:var(--text2);
+  line-height:2.2;text-align:right;
+}
+.contact-col a{color:var(--cyan);text-decoration:none;transition:color .2s}
+.contact-col a:hover{color:var(--green)}
+.clabel{color:var(--border2);margin-right:6px}
+
+.summary-bar{
+  margin-top:28px;padding-top:22px;
+  border-top:1px solid var(--border);
+  font-size:13.5px;color:var(--text);
+  line-height:1.8;font-weight:400;
+  position:relative;padding-left:20px;
+}
+.summary-bar::before{
+  content:'';position:absolute;left:0;top:22px;bottom:0;
+  width:2px;background:linear-gradient(180deg,var(--cyan),var(--green));
+}
+
+/* ══════════════════════════════
+   STATS
+══════════════════════════════ */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:40px}
+
+.stat{
+  background:var(--surface);border:1px solid var(--border2);
+  padding:20px 10px;text-align:center;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
+  transition:border-color .25s,box-shadow .25s;cursor:default;
+}
+.stat:hover{border-color:var(--cyan);box-shadow:var(--glow-c)}
+
+.stat-n{
+  font-family:'Orbitron',monospace;font-size:30px;font-weight:900;
+  color:var(--cyan);display:block;text-shadow:var(--glow-c);
+}
+.stat-l{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--text2);margin-top:4px}
+
+/* ══════════════════════════════
+   SECTION
+══════════════════════════════ */
+.section{margin-bottom:40px}
+
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+
+.sec-head h2{
+  font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:0.28em;text-transform:uppercase;
+  color:var(--cyan);text-shadow:var(--glow-c);white-space:nowrap;
+}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+
+/* ══════════════════════════════
+   SKILLS
+══════════════════════════════ */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+.sk-group{
+  background:var(--surface);border:1px solid var(--border2);
+  padding:16px 18px;transition:border-color .2s;
+}
+.sk-group:hover{border-color:var(--green)}
+.sk-group.span2{grid-column:span 2}
+.sk-group.span3{grid-column:span 3}
+
+.sk-title{
+  font-family:'Orbitron',sans-serif;font-size:8.5px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--green);margin-bottom:12px;
+}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+
+.tag{
+  background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.18);
+  color:var(--text);font-size:11.5px;padding:3px 10px;
+  font-family:'JetBrains Mono',monospace;
+  transition:background .2s,border-color .2s,color .2s;cursor:default;
+}
+.tag:hover{background:rgba(0,212,255,0.14);border-color:var(--cyan);color:var(--cyan)}
+
+/* ══════════════════════════════
+   EXPERIENCE
+══════════════════════════════ */
+.exp-card{
+  background:var(--surface);border:1px solid var(--border2);
+  margin-bottom:18px;position:relative;overflow:hidden;
+  transition:border-color .25s,box-shadow .25s;
+}
+.exp-card:hover{border-color:var(--cyan);box-shadow:var(--glow-c)}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+.exp-card.green::before{background:var(--green)}
+.exp-card.orange::before{background:var(--orange)}
+
+.exp-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:10px;padding:22px 26px 14px 28px;
+  border-bottom:1px solid var(--border);
+}
+.exp-title{
+  font-family:'Orbitron',sans-serif;font-size:13.5px;font-weight:700;
+  color:var(--head);letter-spacing:0.05em;
+}
+.exp-co{font-size:12px;color:var(--text2);margin-top:3px;font-family:'JetBrains Mono',monospace}
+.exp-period{
+  font-family:'Orbitron',sans-serif;font-size:9.5px;font-weight:700;
+  color:var(--green);border:1px solid var(--green);padding:4px 10px;
+  letter-spacing:0.14em;white-space:nowrap;flex-shrink:0;align-self:flex-start;
+}
+.exp-card.orange .exp-period{color:var(--orange);border-color:var(--orange)}
+
+.exp-body{padding:16px 26px 20px 28px}
+
+.exp-body>ul{list-style:none;margin-bottom:14px}
+.exp-body>ul li{
+  position:relative;padding-left:18px;font-size:13px;
+  color:var(--text);margin-bottom:5px;line-height:1.6;
+}
+.exp-body>ul li::before{content:'▸';position:absolute;left:0;color:var(--cyan)}
+.exp-card.green .exp-body>ul li::before{color:var(--green)}
+.exp-card.orange .exp-body>ul li::before{color:var(--orange)}
+
+/* ══════════════════════════════
+   PROJECTS SECTION
+══════════════════════════════ */
+.proj-label{
+  font-family:'Orbitron',sans-serif;font-size:8.5px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--green);margin:14px 0 10px;
+}
+
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.proj{
+  background:var(--card2);border:1px solid var(--border);
+  padding:14px 16px;transition:border-color .2s,box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.proj:hover{border-color:var(--green);box-shadow:var(--glow-g)}
+
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+
+.proj-name{
+  font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;
+  color:var(--green);letter-spacing:0.04em;line-height:1.3;
+}
+
+.proj-badge{
+  font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:500;
+  color:var(--text2);border:1px solid var(--border2);padding:2px 6px;
+  letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;flex-shrink:0;
+}
+
+.proj-tech{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.ptag{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  background:rgba(57,255,138,0.07);border:1px solid rgba(57,255,138,0.18);
+  color:var(--green);padding:1px 6px;
+}
+
+.proj ul{list-style:none}
+.proj li{
+  position:relative;padding-left:12px;font-size:11.5px;
+  color:var(--text2);margin-bottom:3px;line-height:1.5;
+}
+.proj li::before{content:'·';position:absolute;left:2px;color:var(--green);font-size:18px;line-height:0.8;top:2px}
+
+/* standalone projects section */
+.projects-section .proj-grid{grid-template-columns:repeat(3,1fr)}
+.projects-section .proj{border-left:2px solid var(--cyan)}
+.projects-section .proj .proj-name{color:var(--cyan)}
+.projects-section .proj .ptag{
+  background:rgba(0,212,255,0.07);border-color:rgba(0,212,255,0.2);color:var(--cyan);
+}
+.projects-section .proj li::before{color:var(--cyan)}
+.projects-section .proj:hover{border-color:var(--cyan);box-shadow:var(--glow-c)}
+
+/* ══════════════════════════════
+   EDUCATION
+══════════════════════════════ */
+.edu{
+  background:var(--surface);border:1px solid var(--border2);
+  padding:22px 26px;display:flex;justify-content:space-between;
+  align-items:center;gap:16px;flex-wrap:wrap;
+}
+.edu-deg{
+  font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:var(--head);
+}
+.edu-sub{font-size:12px;color:var(--text2);margin-top:4px;font-family:'JetBrains Mono',monospace}
+.edu-badge{
+  font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;
+  color:var(--green);border:1px solid var(--green);padding:6px 14px;
+  letter-spacing:0.18em;text-transform:uppercase;
+}
+
+/* ══════════════════════════════
+   CORE COMPETENCIES
+══════════════════════════════ */
+.comp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+.comp{
+  background:var(--surface);border:1px solid var(--border2);
+  padding:18px 16px;text-align:center;
+  transition:border-color .2s,box-shadow .2s;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+}
+.comp:hover{border-color:var(--purple);box-shadow:0 0 20px rgba(157,110,255,0.2)}
+
+.comp-icon{font-size:24px;margin-bottom:8px;display:block}
+.comp-name{
+  font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--head);
+  line-height:1.4;
+}
+
+/* ══════════════════════════════
+   LANGUAGES & ADDITIONAL
+══════════════════════════════ */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+.lang-card{background:var(--surface);border:1px solid var(--border2);padding:18px 20px}
+.lang-row2{display:flex;flex-direction:column;gap:14px}
+
+.lang-item2{}
+.lang-top2{display:flex;justify-content:space-between;margin-bottom:7px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:var(--head);letter-spacing:0.06em}
+.lang-lv{font-size:8.5px;color:var(--text2);font-weight:400;letter-spacing:0.14em;text-transform:uppercase;align-self:center}
+.lang-bar2{height:3px;background:var(--border2);border-radius:2px}
+.lang-fill2{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:2px}
+
+.extra-card{background:var(--surface);border:1px solid var(--border2);padding:18px 20px}
+.extra-card ul{list-style:none}
+.extra-card li{
+  position:relative;padding-left:16px;font-size:12.5px;
+  color:var(--text);margin-bottom:8px;line-height:1.6;
+}
+.extra-card li::before{content:'▸';position:absolute;left:0;color:var(--cyan)}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{
+  text-align:center;padding-top:48px;
+  border-top:1px solid var(--border);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--text2);letter-spacing:0.1em;
+}
+footer span{color:var(--cyan)}
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+header{animation:fadeUp 0.5s ease both}
+.stats{animation:fadeUp 0.5s 0.1s ease both}
+.section:nth-child(1){animation:fadeUp 0.5s 0.15s ease both}
+.section:nth-child(2){animation:fadeUp 0.5s 0.2s ease both}
+.section:nth-child(3){animation:fadeUp 0.5s 0.25s ease both}
+.section:nth-child(4){animation:fadeUp 0.5s 0.3s ease both}
+.section:nth-child(5){animation:fadeUp 0.5s 0.35s ease both}
+.section:nth-child(6){animation:fadeUp 0.5s 0.4s ease both}
+.section:nth-child(7){animation:fadeUp 0.5s 0.45s ease both}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .sk-group.span2,.sk-group.span3{grid-column:span 2}
+  .proj-grid,.projects-section .proj-grid{grid-template-columns:1fr}
+  .comp-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .contact-col{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-bar"></div>
+  <div class="corner-mark"></div>
+  <div class="header-inner">
+    <div class="name-col">
+      <h1>SAHIL <em>KUMAR</em></h1>
+      <div class="role-pills">
+        <span class="pill pill-c">// Unity Developer</span>
+        <span class="pill pill-g">// Unreal Engine</span>
+        <span class="pill pill-o">// Mobile · Android · iOS</span>
+      </div>
+    </div>
+    <div class="contact-col">
+      <div><span class="clabel">📍</span>India</div>
+      <div><span class="clabel">✉</span><a href="mailto:sahilmaravi123@gmail.com">sahilmaravi123@gmail.com</a></div>
+      <div><span class="clabel">📱</span><a href="tel:+917539902010">+91-7539902010</a></div>
+    </div>
+  </div>
+  <div class="summary-bar">
+    Game Developer with <strong>5+ years of experience</strong> building immersive interactive experiences across Unity, Unreal Engine, Android, and iOS. Specialized in gameplay systems architecture, real-time multiplayer networking, AI behaviour design, performance optimization, and cross-platform publishing. Passionate about crafting polished, scalable, and monetizable games that deliver exceptional player experiences.
+  </div>
+</header>
+
+<!-- ══ STATS ══ -->
+<div class="stats">
+  <div class="stat"><span class="stat-n">5+</span><div class="stat-l">Years Exp.</div></div>
+  <div class="stat"><span class="stat-n">12+</span><div class="stat-l">Projects Built</div></div>
+  <div class="stat"><span class="stat-n">2</span><div class="stat-l">Game Engines</div></div>
+  <div class="stat"><span class="stat-n">4</span><div class="stat-l">Languages</div></div>
+  <div class="stat"><span class="stat-n">3+</span><div class="stat-l">Platforms</div></div>
+</div>
+
+<!-- ══ SKILLS ══ -->
+<div class="section">
+  <div class="sec-head"><h2>// Technical Skills</h2><div class="sec-line"></div></div>
+  <div class="skills-grid">
+    <div class="sk-group">
+      <div class="sk-title">Game Engines</div>
+      <div class="tags">
+        <span class="tag">Unity (Advanced)</span>
+        <span class="tag">Unreal Engine 5</span>
+      </div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-title">Programming Languages</div>
+      <div class="tags">
+        <span class="tag">C#</span><span class="tag">C++</span><span class="tag">Java</span><span class="tag">Swift</span>
+      </div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-title">Mobile Platforms</div>
+      <div class="tags">
+        <span class="tag">Android Studio</span><span class="tag">Xcode</span><span class="tag">Flutter</span>
+      </div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-title">Gameplay Systems</div>
+      <div class="tags">
+        <span class="tag">Game Physics</span><span class="tag">AI / NavMesh</span><span class="tag">Animation Rigging</span><span class="tag">Procedural Gen</span>
+      </div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-title">Multiplayer & Networking</div>
+      <div class="tags">
+        <span class="tag">Photon PUN2</span><span class="tag">Mirror</span><span class="tag">Netcode for GO</span><span class="tag">WebSockets</span>
+      </div>
+    </div>
+    <div class="sk-group">
+      <div class="sk-title">Monetization & Backend</div>
+      <div class="tags">
+        <span class="tag">Firebase</span><span class="tag">AdMob</span><span class="tag">IAP</span><span class="tag">PlayFab</span>
+      </div>
+    </div>
+    <div class="sk-group span3">
+      <div class="sk-title">Tools & Pipelines</div>
+      <div class="tags">
+        <span class="tag">Git / GitHub</span><span class="tag">Visual Studio</span><span class="tag">Blender</span><span class="tag">Shader Graph</span><span class="tag">URP / HDRP</span><span class="tag">Cinemachine</span><span class="tag">Timeline</span><span class="tag">Addressables</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CORE COMPETENCIES ══ -->
+<div class="section">
+  <div class="sec-head"><h2>// Core Competencies</h2><div class="sec-line"></div></div>
+  <div class="comp-grid">
+    <div class="comp"><span class="comp-icon">🎮</span><div class="comp-name">Gameplay Systems Design</div></div>
+    <div class="comp"><span class="comp-icon">🤖</span><div class="comp-name">AI & Enemy Behaviour</div></div>
+    <div class="comp"><span class="comp-icon">🌐</span><div class="comp-name">Real-time Multiplayer</div></div>
+    <div class="comp"><span class="comp-icon">⚡</span><div class="comp-name">Performance Optimization</div></div>
+    <div class="comp"><span class="comp-icon">📱</span><div class="comp-name">Cross-Platform Publishing</div></div>
+    <div class="comp"><span class="comp-icon">💰</span><div class="comp-name">Monetization Integration</div></div>
+    <div class="comp"><span class="comp-icon">🎨</span><div class="comp-name">Shader & VFX Development</div></div>
+    <div class="comp"><span class="comp-icon">🗺️</span><div class="comp-name">Procedural World Gen</div></div>
+  </div>
+</div>
+
+<!-- ══ EXPERIENCE ══ -->
+<div class="section">
+  <div class="sec-head"><h2>// Professional Experience</h2><div class="sec-line"></div></div>
+
+  <!-- Unity -->
+  <div class="exp-card">
+    <div class="exp-head">
+      <div>
+        <div class="exp-title">Unity Game Developer</div>
+        <div class="exp-co">Freelance / Independent Studio Projects</div>
+      </div>
+      <div class="exp-period">2023 — PRESENT</div>
+    </div>
+    <div class="exp-body">
+      <ul>
+        <li>Architected and shipped 2D and 3D games for mobile (Android/iOS) and PC platforms using Unity.</li>
+        <li>Designed scalable gameplay systems including inventory, crafting, save/load, and quest frameworks.</li>
+        <li>Implemented real-time multiplayer infrastructure using Photon PUN2 and Mirror Networking.</li>
+        <li>Integrated AdMob, Unity Ads, and in-app purchases achieving optimal ARPU across multiple titles.</li>
+        <li>Optimized mobile performance through draw call batching, LOD systems, and asset streaming.</li>
+        <li>Developed custom shaders using Shader Graph for stylized water, foliage, and UI effects.</li>
+      </ul>
+
+      <div class="proj-label">// Key Projects</div>
+      <div class="proj-grid">
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-name">Open World Survival RPG</div>
+            <div class="proj-badge">Unity · 3D</div>
+          </div>
+          <div class="proj-tech">
+            <span class="ptag">C#</span><span class="ptag">Navmesh AI</span><span class="ptag">Procedural</span><span class="ptag">URP</span>
+          </div>
+          <ul>
+            <li>Full inventory, crafting tree & equipment system</li>
+            <li>Procedural terrain with biome-based spawn logic</li>
+            <li>Dynamic day-night cycle with weather system</li>
+            <li>State-machine AI enemies with patrol & aggro logic</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-name">Multiplayer Racing Game</div>
+            <div class="proj-badge">Unity · Photon</div>
+          </div>
+          <div class="proj-tech">
+            <span class="ptag">Photon PUN2</span><span class="ptag">Physics</span><span class="ptag">C#</span>
+          </div>
+          <ul>
+            <li>Real-time 8-player lobby & race session</li>
+            <li>Custom vehicle physics with drift mechanics</li>
+            <li>Anti-cheat position validation on server</li>
+            <li>Persistent leaderboard with Firebase backend</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-name">Tower Defence Strategy</div>
+            <div class="proj-badge">Unity · Mobile</div>
+          </div>
+          <div class="proj-tech">
+            <span class="ptag">C#</span><span class="ptag">Object Pool</span><span class="ptag">DOTween</span>
+          </div>
+          <ul>
+            <li>50+ waves with dynamic enemy spawn curves</li>
+            <li>Object pooling for zero GC spike performance</li>
+            <li>Grid-based tower placement with range preview</li>
+            <li>Soft currency economy with IAP upgrade system</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-name">Hyper-Casual Pack (5 Games)</div>
+            <div class="proj-badge">Unity · AdMob</div>
+          </div>
+          <div class="proj-tech">
+            <span class="ptag">AdMob</span><span class="ptag">Firebase</span><span class="ptag">IAP</span>
+          </div>
+          <ul>
+            <li>Stack Ball, Rope Rescue, Knife Hit variants</li>
+            <li>Rewarded & interstitial ads integrated</li>
+            <li>A/B tested difficulty curves via Remote Config</li>
+            <li>Sub-2s cold start load time on mid-range Android</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unreal -->
+  <div class="exp-card green">
+    <div class="exp-head">
+      <div>
+        <div class="exp-title">Unreal Engine 5 Developer</div>
+        <div class="exp-co">Self-Directed / Research Projects</div>
+      </div>
+      <div class="exp-period">2022 — 2023</div>
+    </div>
+    <div class="exp-body">
+      <ul>
+        <li>Built high-fidelity 3D environments and gameplay prototypes in Unreal Engine 5.</li>
+        <li>Developed gameplay systems in both Blueprint visual scripting and C++ for performance-critical code.</li>
+        <li>Explored Lumen global illumination, Nanite virtualized geometry, and cinematic sequencing.</li>
+        <li>Implemented advanced post-processing pipelines for photorealistic visual quality.</li>
+      </ul>
+
+      <div class="proj-label">// Key Projects</div>
+      <div class="proj-grid">
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-name">FPS Combat Prototype</div>
+            <div class="proj-badge">UE5 · C++</div>
+          </div>
+          <div class="proj-tech">
+            <span class="ptag">C++</span><span class="ptag">Blueprint</span><span class="ptag">AI</span><span class="ptag">Lumen</span>
+          </div>
+          <ul>
+            <li>Full weapon system with recoil & reload animations</li>
+            <li>Behaviour Tree AI with cover & flanking logic</li>
+            <li>HUD with health, ammo, minimap components</li>
+            <li>Dynamic destructible environment elements</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-name">Cinematic Environment Demo</div>
+            <div class="proj-badge">UE5 · Sequencer</div>
+          </div>
+          <div class="proj-tech">
+            <span class="ptag">Nanite</span><span class="ptag">Lumen</span><span class="ptag">Sequencer</span>
+          </div>
+          <ul>
+            <li>Photorealistic scene with Nanite megapolygon assets</li>
+            <li>Lumen real-time GI and reflections pipeline</li>
+            <li>Cinematic camera sequence with DOF & color grade</li>
+            <li>Volumetric fog and atmospheric sky system</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile -->
+  <div class="exp-card orange">
+    <div class="exp-head">
+      <div>
+        <div class="exp-title">Mobile App Developer — Android & iOS</div>
+        <div class="exp-co">Freelance / Client Projects</div>
+      </div>
+      <div class="exp-period">2021 — 2022</div>
+    </div>
+    <div class="exp-body">
+      <ul>
+        <li>Delivered native Android (Java/Kotlin) and iOS (Swift) applications for freelance clients.</li>
+        <li>Built responsive, accessibility-compliant UI layouts following Material Design and HIG guidelines.</li>
+        <li>Integrated Firebase Auth, Firestore, Cloud Functions, and FCM push notifications.</li>
+        <li>Managed REST API integrations with Retrofit (Android) and URLSession (iOS).</li>
+      </ul>
+
+      <div class="proj-label">// Key Projects</div>
+      <div class="proj-grid">
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-name">Task Manager Pro</div>
+            <div class="proj-badge">Android · iOS</div>
+          </div>
+          <div class="proj-tech">
+            <span class="ptag">Java</span><span class="ptag">Swift</span><span class="ptag">Firebase</span>
+          </div>
+          <ul>
+            <li>Smart reminders with recurring schedule logic</li>
+            <li>Cloud sync across devices via Firestore</li>
+            <li>Widget support for quick task creation</li>
+          </ul>
+        </div>
+        <div class="proj">
+          <div class="proj-top">
+            <div class="proj-name">FitTrack — Fitness App</div>
+            <div class="proj-badge">Android · iOS</div>
+          </div>
+          <div class="proj-tech">
+            <span class="ptag">Kotlin</span><span class="ptag">Swift</span><span class="ptag">Charts</span>
+          </div>
+          <ul>
+            <li>Custom workout builder with rep/set tracking</li>
+            <li>Calorie tracker with macro breakdown charts</li>
+            <li>Progress analytics with weekly/monthly views</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STANDALONE PROJECTS ══ -->
+<div class="section projects-section">
+  <div class="sec-head"><h2>// Additional Projects</h2><div class="sec-line"></div></div>
+  <div class="proj-grid">
+    <div class="proj">
+      <div class="proj-top">
+        <div class="proj-name">Stealth Platformer 2D</div>
+        <div class="proj-badge">Unity</div>
+      </div>
+      <div class="proj-tech">
+        <span class="ptag">C#</span><span class="ptag">2D Physics</span><span class="ptag">Cinemachine</span>
+      </div>
+      <ul>
+        <li>Line-of-sight cone detection for guards</li>
+        <li>Pixel-perfect lighting with shadow casting</li>
+        <li>12 hand-crafted levels with checkpoint system</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="proj-top">
+        <div class="proj-name">Endless Runner (Mobile)</div>
+        <div class="proj-badge">Unity</div>
+      </div>
+      <div class="proj-tech">
+        <span class="ptag">C#</span><span class="ptag">Procedural</span><span class="ptag">AdMob</span>
+      </div>
+      <ul>
+        <li>Infinite procedural obstacle generation</li>
+        <li>Character cosmetic skin unlock system</li>
+        <li>Global leaderboard via Google Play Services</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="proj-top">
+        <div class="proj-name">3D Puzzle Adventure</div>
+        <div class="proj-badge">Unity · URP</div>
+      </div>
+      <div class="proj-tech">
+        <span class="ptag">C#</span><span class="ptag">Timeline</span><span class="ptag">URP</span>
+      </div>
+      <ul>
+        <li>Physics-based puzzle interactions & triggers</li>
+        <li>Narrative cutscenes via Unity Timeline</li>
+        <li>Ambient sound system with spatial audio</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EDUCATION ══ -->
+<div class="section">
+  <div class="sec-head"><h2>// Education</h2><div class="sec-line"></div></div>
+  <div class="edu">
+    <div>
+      <div class="edu-deg">Bachelor of Business Administration</div>
+      <div class="edu-sub">BBA — Undergraduate Degree</div>
+    </div>
+    <div class="edu-badge">Completed ✓</div>
+  </div>
+</div>
+
+<!-- ══ LANGUAGES + EXTRA ══ -->
+<div class="section">
+  <div class="sec-head"><h2>// Languages & Additional</h2><div class="sec-line"></div></div>
+  <div class="two-col">
+    <div class="lang-card">
+      <div class="sk-title" style="margin-bottom:16px">Languages</div>
+      <div class="lang-row2">
+        <div class="lang-item2">
+          <div class="lang-top2">English<span class="lang-lv">Professional</span></div>
+          <div class="lang-bar2"><div class="lang-fill2" style="width:80%"></div></div>
+        </div>
+        <div class="lang-item2">
+          <div class="lang-top2">Hindi<span class="lang-lv">Native</span></div>
+          <div class="lang-bar2"><div class="lang-fill2" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="extra-card">
+      <div class="sk-title" style="margin-bottom:14px">Additional Information</div>
+      <ul>
+        <li>Passionate about crafting deeply engaging player experiences from concept to launch.</li>
+        <li>Actively studying advanced rendering, compute shaders, and DOTS/ECS architecture.</li>
+        <li>Interested in building scalable, live-ops enabled games with global reach.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>SAHIL KUMAR</span> · Game Developer · sahilmaravi123@gmail.com · +91-7539902010
+</footer>
+
+</div>
+</body>
+</html>
